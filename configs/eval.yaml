@@ -1,0 +1,10 @@
+# Automatic evaluation (Section 5.2).
+bertscore:
+  # Encoder used for BERTScore in the paper.
+  model_type: bert-base-multilingual-cased
+  lang: ko
+  batch_size: 32
+cosine:
+  # Sentence-transformer used for cosine similarity in the paper.
+  model_name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  batch_size: 64

@@ -1,0 +1,25 @@
+# Data processing, KG and analysis
+pandas>=2.0
+openpyxl>=3.1
+pyyaml>=6.0
+networkx>=3.1
+numpy>=1.24
+scipy>=1.11
+matplotlib>=3.7
+plotly>=5.18
+tqdm>=4.66
+
+# Fine-tuning and inference (CUDA GPU required)
+torch==2.6.0
+unsloth==2025.3.19
+transformers>=4.50
+trl
+datasets
+xformers==0.0.29.post3
+
+# Evaluation
+bert-score>=0.3.13
+sentence-transformers>=2.6
+
+# Optional: LLM rendering of rule-based QA text
+openai>=1.40

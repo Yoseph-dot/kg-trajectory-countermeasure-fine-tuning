@@ -1,0 +1,44 @@
+# QA rendering settings (Section 3.3 and Appendices A-C).
+seed: 3407
+
+kg_trajectory:
+  n_samples: 21432            # number of trajectory-based QA pairs
+  problems_per_question: [3, 5]  # min, max site problems combined in one question
+  max_accident_patterns: 6    # accident patterns listed in the question context
+  inspection_sample_size: 500 # stratified sample written out for manual leakage inspection
+
+  # Appendix C templates (Korean, as used for fine-tuning).
+  question_template: |-
+    다음의 고려사항 및 근거를 바탕으로 교통사고 대응책을 제시하시오.
+    해당 구간에서는 {patterns} 등이 발생하였다.
+    사고의 원인 및 문제점은 다음과 같다.
+    {problems}
+    위 문제들에 대해 어떠한 대응책을 시행할 수 있는가?
+  answer_template: |-
+    각 문제점에 대해 다음과 같은 교통안전대응책을 고려할 수 있습니다.
+    {countermeasures}
+
+  # The paper rendered trajectory drafts into fluent text with GPT-5 (set enabled: true and
+  # OPENAI_API_KEY to reproduce). With enabled: false the template drafts are used as is.
+  llm_rendering:
+    enabled: false
+    model: gpt-5
+    system_prompt_file: prompts/rendering_system_prompt.txt
+
+rule_based:
+  inspection_sample_size: 500  # sample (stratified by source) written out for manual leakage inspection
+  # Appendix A (COSAS) and Appendix B (Seoul records) templates.
+  cosas_question_template: "{road_type}에서 {accident_object} 사고가 발생하였다. 사고는 {accident_situation}이었으며, 법규위반은 {law_violation}이었다.{optional} 이 사고에 적합한 교통안전 대책은 무엇인가?"
+  cosas_answer_categories:     # category value in the source table -> label in the answer
+    geometry: 도로 기하구조
+    facility: 교통안전시설
+    operation: 교통운영
+  seoul_question_template: "이 도로 구간에서는 {problem}. 어떤 개선이 필요한가?"
+  seoul_answer_template: "{countermeasure}"
+
+  # Natural-language rendering with an LLM (Section 3.3.1; the paper used GPT-5). The LLM
+  # only rewrites the template draft; it is not asked to infer or select countermeasures.
+  llm_rendering:
+    enabled: false
+    model: gpt-5
+    system_prompt_file: prompts/rendering_system_prompt.txt

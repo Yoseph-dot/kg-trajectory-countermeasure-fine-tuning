@@ -1,0 +1,6 @@
+# Inference settings, held constant across all model configurations (Section 4.1).
+seed: 3407
+max_new_tokens: 512
+temperature: 0.7
+top_p: 0.9
+do_sample: true

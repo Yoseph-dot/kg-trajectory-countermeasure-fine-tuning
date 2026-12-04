@@ -1,0 +1,20 @@
+# Input/output locations (relative to the repository root).
+# The raw input tables are NOT distributed with this repository (see data/README.md).
+raw:
+  cosas_chain: data/raw/cosas_chain.xlsx          # accident factor -> situation -> violation -> countermeasure
+  case_dictionary: data/raw/case_dictionary.xlsx  # site problem keyword -> countermeasure, road type
+  cosas_rules: data/raw/cosas_rules.xlsx          # COSAS accident-type rows for rule-based QA
+  seoul_records: data/raw/seoul_records.xlsx      # Seoul site problem -> implemented countermeasure
+
+processed:
+  kg_nodes: data/processed/kg_nodes.csv
+  kg_edges: data/processed/kg_edges.csv
+  kg_graphml: data/processed/kg.graphml
+  trajectories: data/processed/trajectories.jsonl
+  qa_kg: data/processed/qa_kg_trajectory.jsonl
+  qa_rule: data/processed/qa_rule_based.jsonl
+  inspection_sample: data/processed/qa_inspection_sample.csv            # trajectory-based QA
+  inspection_sample_rule: data/processed/qa_inspection_sample_rule.csv  # rule-based QA
+
+splits_dir: data/splits
+outputs_dir: outputs

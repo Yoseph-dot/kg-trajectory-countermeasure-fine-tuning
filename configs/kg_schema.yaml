@@ -1,0 +1,44 @@
+# Knowledge-graph schema (Section 3.3.2 of the paper).
+#
+# Column mapping: left = canonical field used in the code, right = column name in the
+# source table. Edit the right-hand side if your source tables use different headers.
+columns:
+  cosas_chain:
+    accident_factor: 사고_요인_코드
+    accident_situation: 사고_유형_코드_사고상황
+    law_violation: 법규_위반_코드
+    countermeasure: 대응책
+  case_dictionary:
+    site_problem: Keyword
+    countermeasure: Countermeasure
+    road_type: Road
+
+# Node types (V in Eq. 1): six types.
+node_types:
+  - accident_factor
+  - accident_situation
+  - law_violation
+  - site_problem
+  - road_type
+  - countermeasure
+
+# Relation types (R in Eq. 1) and the node-type pairs they connect.
+# violation -> site_problem edges are created when a COSAS chain and a site-problem
+# record point to the same countermeasure, which links the two sources in one graph.
+relations:
+  - {source: accident_factor,    target: accident_situation, relation: ASSOCIATED_WITH}
+  - {source: accident_situation, target: law_violation,      relation: ASSOCIATED_WITH}
+  - {source: law_violation,      target: site_problem,       relation: CONTRIBUTES_TO}
+  - {source: law_violation,      target: countermeasure,     relation: RECOMMENDS}
+  - {source: site_problem,       target: countermeasure,     relation: RECOMMENDS}
+  - {source: site_problem,       target: road_type,          relation: OCCURS_ON}
+
+# The relation rules above and the admissible path types are defined by the research team
+# ("domain-defined"); individual trajectories are not hand-written.
+# Trajectories (Eq. 2) are enumerated automatically: they start at an accident-factor node,
+# end at a countermeasure node, and span at least `min_hops` edges.
+trajectory:
+  min_hops: 2
+  # Upper bound on COSAS chains attached to each (site problem, countermeasure) pair.
+  # null keeps all chains.
+  max_chains_per_problem_cm: null
